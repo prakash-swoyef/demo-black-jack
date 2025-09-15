@@ -8,6 +8,14 @@ function HomeScreen() {
     const [error, setError] = useState<string | null>(null);
     const router = useRouter();
 
+    const handleOfflinePlay = () => {
+        router.push("/test");
+    };
+
+    const handleLeaderBoard = () => {
+        router.push("/test2");
+    };
+
     const handlePlayNow = async () => {
         try {
             setIsLoading(true);
@@ -118,7 +126,7 @@ function HomeScreen() {
 
                 {/* Offline Play */}
                 <TouchableOpacity
-                    // onPress={handleOfflinePlay}
+                    onPress={handleOfflinePlay}
                     className="flex-row items-center rounded-2xl border-2 border-[#4A7C59] bg-[#1A4A1A] shadow-lg px-6 py-6"
                     activeOpacity={0.8}
                 >
@@ -140,6 +148,7 @@ function HomeScreen() {
                     // onPress={() => router.push("/leaderboard")}
                     className="flex-row items-center rounded-2xl border-2 border-[#FFD700] bg-[#FFD700]/10 shadow-lg px-6 py-5 mt-4"
                     activeOpacity={0.8}
+                    onPress={handleLeaderBoard}
                 >
                     <View className="w-12 h-12 rounded-full bg-[#FFD700]/20 items-center justify-center mr-4">
                         <Text className="text-2xl text-[#FFD700]">🏆</Text>

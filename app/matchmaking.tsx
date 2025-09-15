@@ -1,9 +1,23 @@
+import { findMatch } from "@/utils/api";
 import { useRouter } from "expo-router";
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 
 function MatchMaking() {
     const router = useRouter();
+
+    const handleFindingMatch = async () => {
+        console.log("Finding match");
+        const data = await findMatch("prakash gurung");
+        console.log("Match making channel id ==> ", data);
+        if (data?.channelId) {
+            router.push({
+                pathname: "/game",
+                params: { channelId: data.channelId },
+            });
+        }
+    };
+
     return (
         <View className="flex-1 bg-green-800">
             {/* Header */}
@@ -26,7 +40,7 @@ function MatchMaking() {
                     {/* Find Match */}
                     <TouchableOpacity
                         className="flex-row items-center bg-white/10 rounded-2xl px-5 py-4 mb-4 border border-white/20 active:scale-95"
-                        // onPress={onFindMatch}
+                        onPress={handleFindingMatch}
                         // disabled={!userId}
                     >
                         <View className="w-12 h-12 rounded-full bg-yellow-500/20 justify-center items-center mr-4">
@@ -95,7 +109,7 @@ function MatchMaking() {
                                 Enter channel ID or paste link
                             </Text>
                             <Text className="text-green-400 text-base font-bold">
-                                Free
+                                Free🆓
                             </Text>
                         </View>
                     </TouchableOpacity>

@@ -9,6 +9,7 @@ import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
 import "../global.css";
 
+import { UserProvider } from "@/context/userContext";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
@@ -24,22 +25,25 @@ export default function RootLayout() {
     }
 
     return (
-        <ThemeProvider
-            value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
-        >
-            <SafeAreaProvider>
-                <SafeAreaView style={{ flex: 1 }}>
-                    <Stack
-                        screenOptions={{
-                            headerShown: false,
-                        }}
-                    >
-                        <Stack.Screen name="index" />
-                        <Stack.Screen name="+not-found" />
-                    </Stack>
-                    <StatusBar style="auto" />
-                </SafeAreaView>
-            </SafeAreaProvider>
-        </ThemeProvider>
+        <UserProvider>
+            <ThemeProvider
+                value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+            >
+                <SafeAreaProvider>
+                    <SafeAreaView style={{ flex: 1 }}>
+                        <Stack
+                            screenOptions={{
+                                headerShown: false,
+                            }}
+                        >
+                            <Stack.Screen name="index" />
+                            <Stack.Screen name="+not-found" />
+                            <Stack.Screen name="test" />
+                        </Stack>
+                        <StatusBar style="auto" />
+                    </SafeAreaView>
+                </SafeAreaProvider>
+            </ThemeProvider>
+        </UserProvider>
     );
 }
